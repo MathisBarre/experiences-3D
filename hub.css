@@ -1,0 +1,241 @@
+.hubOpen #sky,
+.hubOpen #game,
+.hubOpen main,
+.hubOpen header > :not(#audio) {
+  display: none;
+}
+.hubOpen header {
+  z-index: 5;
+  left: auto;
+}
+.hubOpen #audio {
+  background: #ffffff10;
+  border: 1px solid #ffffff30;
+  color: #f6f7ff;
+}
+#hub {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  background:
+    radial-gradient(ellipse at 18% 80%, #16304c, transparent 58%),
+    radial-gradient(ellipse at 88% 55%, #382139, transparent 56%), #0c0f1b;
+  color: white;
+  padding: 5vw;
+}
+#hubTitle {
+  font:
+    400 clamp(32px, 5vw, 68px)/1.1 "Archivo Black",
+    sans-serif;
+  letter-spacing: -0.065em;
+  margin: 0 0 5vh;
+  text-align: center;
+}
+#games {
+  width: min(1060px, 90vw);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(16px, 2.4vw, 36px);
+}
+#games button {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-start;
+  isolation: isolate;
+  width: 100%;
+  height: min(62vh, 47vw, 540px);
+  padding: clamp(20px, 3vw, 40px);
+  overflow: hidden;
+  border-radius: 26px;
+  box-shadow: 0 20px 50px #0005;
+  text-align: left;
+  background: #182035;
+  transition: transform 0.24s;
+}
+#games button:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid #ffffff38;
+  border-radius: inherit;
+  pointer-events: none;
+}
+#games button:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent 35%, #040c1b33 54%, #040916f5 99%);
+  z-index: -1;
+}
+#games #manorLink:before {
+  background: linear-gradient(transparent 32%, #10091244 55%, #0a040ffd 99%);
+}
+#games button:is(:hover, :focus-visible) {
+  transform: translateY(-5px);
+  outline: 3px solid #ffdd6e;
+  outline-offset: 5px;
+}
+#games canvas {
+  position: absolute;
+  z-index: -2;
+}
+#games small {
+  position: absolute;
+  top: 6%;
+  left: 6%;
+  font-size: clamp(11px, 1vw, 14px);
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  background: #0a0c1ac9;
+  padding: 7px 14px;
+  border: 1px solid #fff4;
+  border-radius: 40px;
+}
+#games strong {
+  font:
+    400 clamp(30px, 4.35vw, 54px)/0.9 "Archivo Black",
+    sans-serif;
+  text-transform: uppercase;
+  letter-spacing: -0.065em;
+  transform: skew(-8deg);
+}
+#games em {
+  color: #ffd136;
+  font-style: normal;
+}
+#games #manorLink strong {
+  font:
+    normal clamp(31px, 4.6vw, 58px)/0.95 Georgia,
+    serif;
+  text-transform: none;
+  letter-spacing: -0.05em;
+  transform: none;
+}
+#manorLink em {
+  color: #ffdaa0;
+  font-style: italic;
+}
+#games b {
+  position: absolute;
+  bottom: 7%;
+  right: 6%;
+  width: clamp(42px, 5vw, 64px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #ffda4b;
+  color: #101424;
+  display: grid;
+  place-items: center;
+}
+#games #manorLink b {
+  background: #ffdaa0;
+}
+#games b:after {
+  content: "";
+  margin-left: 7%;
+  width: 30%;
+  height: 34%;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+  background: currentColor;
+}
+#allGames {
+  width: auto;
+  padding: 0 16px;
+  gap: 8px;
+  font-size: 15px;
+}
+#allGames svg {
+  width: 18px;
+}
+@media (max-aspect-ratio: 4/5) {
+  #hubTitle {
+    font-size: clamp(26px, 7vw, 46px);
+    margin-bottom: 3.5vh;
+  }
+  #games {
+    grid-template-columns: 1fr;
+  }
+  #games button {
+    height: min(34vh, 66vw);
+    border-radius: 20px;
+    padding: 6vw;
+  }
+  #games strong,
+  #games #manorLink strong {
+    font-size: min(9vw, 5.5vh);
+  }
+  #games b {
+    bottom: 10%;
+    width: 46px;
+  }
+  #games button:before {
+    background: linear-gradient(35deg, #071325 0%, transparent 71%);
+  }
+  #games small {
+    top: 9%;
+  }
+}
+@media (max-height: 500px) {
+  #games button {
+    padding: 16px;
+  }
+  #games strong,
+  #games #manorLink strong {
+    font-size: 7.7vh;
+  }
+  #games small {
+    padding: 4px 9px;
+  }
+}
+#games #wildLink strong {
+  font: bold clamp(32px, 4.4vw, 60px)/0.86 Georgia;
+  letter-spacing: -0.06em;
+  text-transform: none;
+  transform: none;
+}
+#wildLink em {
+  color: #d8f28b;
+  font-style: italic;
+}
+#games #wildLink b {
+  background: #d8f28b;
+}
+#games #wildLink:before {
+  background: linear-gradient(transparent 37%, #061a17f7);
+}
+@media (min-aspect-ratio: 4/5) {
+  #games {
+    width: min(1310px, 94vw);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.55vw;
+  }
+  #games button {
+    padding: 2vw;
+  }
+  #games strong,
+  #games #manorLink strong,
+  #games #wildLink strong {
+    font-size: min(3.55vw, 49px);
+  }
+  #games b {
+    width: clamp(28px, 3.8vw, 54px);
+    bottom: 5%;
+    right: 4%;
+  }
+}
+@media (max-aspect-ratio: 4/5) {
+  #games button {
+    height: 24vh;
+    padding: 4vw;
+  }
+  #games #wildLink strong {
+    font-size: min(9vw, 5.5vh);
+  }
+  #hubTitle {
+    margin-bottom: 2vh;
+  }
+}

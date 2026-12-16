@@ -1,0 +1,305 @@
+#safari {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  color: #fff9dd;
+  text-shadow: 0 2px 6px #0006;
+  box-shadow: inset 0 0 16vmin #031e2359;
+}
+#safari.danger {
+  box-shadow: inset 0 0 19vmin #c62a08b3;
+}
+#safari button,
+#pad {
+  pointer-events: auto;
+}
+#safari button {
+  background: #0d2520db;
+  color: #fffbea;
+  padding: 0 21px;
+  width: auto;
+  font-size: 16px;
+  border: 1px solid #fff5;
+}
+#expedition {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-flow: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 7vw;
+  background: linear-gradient(90deg, #031f1ef5, #0b251d91 36%, transparent 72%);
+}
+#expedition small,
+#radar small {
+  letter-spacing: 0.18em;
+  color: #e3fca0;
+  font-size: 12px;
+}
+#expedition h2 {
+  margin: 3vh 0;
+  font: bold clamp(55px, 8vw, 125px)/0.82 Georgia;
+  letter-spacing: -0.07em;
+}
+#expedition i {
+  color: #dcf49a;
+}
+#expedition p {
+  max-width: 380px;
+  margin: 1vh 0;
+  font-size: 19px;
+}
+#controls {
+  font-size: 14px;
+  color: #ffeeddcb;
+  margin: 2vh 0;
+}
+#controls i,
+#pad {
+  display: none;
+}
+#expedition > div:last-child {
+  display: flex;
+  gap: 12px;
+  margin-top: 2vh;
+}
+#safari #goWild {
+  background: #def793;
+  color: #14251c;
+}
+#safari button:hover {
+  filter: brightness(1.2);
+}
+#radar,
+#safari #wildPause,
+#film,
+#pad,
+#safari #snap,
+#hint {
+  position: absolute;
+  background: #0d211fc9;
+  border-radius: 22px;
+  border: 1px solid #ffffee50;
+}
+#radar,
+#film {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 12px 19px;
+  left: 3vw;
+}
+#radar {
+  top: 4vh;
+}
+#bearing {
+  font-size: 30px;
+}
+#radar small {
+  font-size: 10px;
+}
+#film {
+  bottom: 4vh;
+  font-size: 14px;
+}
+#film canvas {
+  position: static;
+  width: 60px;
+  height: 40px;
+  border-radius: 5px;
+  border: 1px dashed #fffa;
+}
+#film .taken {
+  border: 2px solid ivory;
+}
+#safari #wildPause,
+#safari #snap {
+  right: 3vw;
+  top: 4vh;
+  width: 48px;
+  padding: 0;
+}
+#safari #snap {
+  top: auto;
+  bottom: 4vh;
+  width: 75px;
+  height: 75px;
+  border-radius: 50%;
+  border: 4px solid ivory;
+}
+#reticle,
+#hint {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+#reticle {
+  width: 24vmin;
+  height: 19vmin;
+  border: 3px solid white;
+  mask: conic-gradient(
+    transparent 40deg,
+    black 40deg 65deg,
+    transparent 65deg 115deg,
+    black 115deg 140deg,
+    transparent 140deg 220deg,
+    black 220deg 245deg,
+    transparent 245deg 295deg,
+    black 295deg 320deg,
+    transparent 320deg
+  );
+}
+#reticle.ready {
+  border-color: #d8ff64;
+}
+#hint {
+  top: 68%;
+  padding: 8px 18px;
+  font-size: 15px;
+  white-space: nowrap;
+}
+#hint:empty {
+  display: none;
+}
+#pad {
+  bottom: 5vh;
+  left: 5vw;
+  width: 104px;
+  height: 104px;
+  border-radius: 50%;
+  align-items: center;
+  justify-content: center;
+}
+#pad div {
+  height: 40px;
+  width: 40px;
+  border-radius: 50%;
+  background: #fff9;
+}
+@media (pointer: coarse), (max-width: 650px) {
+  #pad {
+    display: flex;
+  }
+  #controls span {
+    display: none;
+  }
+  #controls i {
+    display: block;
+  }
+  #film {
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: 1vh;
+    padding: 6px;
+    gap: 4px;
+  }
+  #film canvas {
+    width: 32px;
+    height: 22px;
+  }
+  #safari button {
+    padding: 0 13px;
+    font-size: 14px;
+  }
+  #expedition {
+    background: #051f2277;
+  }
+}
+@media (max-height: 550px) {
+  #expedition {
+    padding: 3vw;
+  }
+  #expedition h2 {
+    font-size: 42px;
+  }
+  #expedition p {
+    font-size: 15px;
+  }
+  #film {
+    bottom: 1vh;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+}
+#expedition h2 {
+  position: static;
+  transform: none;
+  color: ivory;
+  -webkit-text-stroke: 0;
+  text-shadow: 0 6px 25px #0e1e1e77;
+  text-transform: none;
+}
+#expedition p {
+  color: #fffce6;
+}
+#film canvas:not(.taken) {
+  opacity: 0;
+}
+#film:not(:has(.taken)) {
+  display: none;
+}
+#gut > div {
+  position: absolute;
+  left: 3vw;
+  top: 4vh;
+  padding: 10px 19px;
+  border-radius: 20px;
+  background: #26091edb;
+  border: 1px solid #ffc8ab66;
+}
+#gut small {
+  font-size: 11px;
+  letter-spacing: 0.15em;
+}
+#gutLife {
+  color: #ff818a;
+}
+#gut #gutPause {
+  position: absolute;
+  right: 3vw;
+  top: 4vh;
+}
+#gut #gutTip {
+  top: 18%;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-size: clamp(14px, 2vw, 18px);
+}
+#gutTip:empty {
+  display: none;
+}
+#gut #gutLeft,
+#gut #gutRight {
+  position: absolute;
+  bottom: 0;
+  height: 68vh;
+  width: 50%;
+  color: #fff9;
+  background: transparent;
+  box-shadow: none;
+  border: 0;
+  border-radius: 0;
+  font: 72px Georgia;
+  align-items: end;
+  padding: 6vh 6vw;
+}
+#gut #gutLeft {
+  left: 0;
+  justify-content: start;
+}
+#gut #gutRight {
+  right: 0;
+  justify-content: end;
+}
+#gut button:active {
+  color: #fff;
+}
+@media (min-width: 700px) and (pointer: fine) {
+  #gut #gutLeft,
+  #gut #gutRight {
+    color: transparent;
+  }
+}

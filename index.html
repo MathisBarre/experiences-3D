@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="fr">
+  <meta charset="UTF-8" />
+  <meta
+    name="viewport"
+    content="width=device-width,initial-scale=1,viewport-fit=cover"
+  />
+  <link
+    rel="icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='27' font-size='28'%3E🎮%3C/text%3E%3C/svg%3E"
+  /><title>Choisis ton jeu</title>
+  <body class="hubOpen">
+    <canvas id="sky"></canvas><canvas id="game"></canvas>
+    <div id="splash" aria-hidden="true" hidden></div>
+    <header>
+      <div class="pill">
+        <svg viewBox="0 0 24 24" fill="#ffca31">
+          <path
+            d="M6 3H2v3q0 6 6 6M18 3h4v3q0 6-6 6"
+            fill="none"
+            stroke="#ffca31"
+            stroke-width="2"
+          />
+          <path d="M5 2h14q0 12-6 13v4h4v3H7v-3h4v-4Q5 14 5 2" /></svg
+        ><span>Record</span><strong id="best"></strong>
+      </div>
+      <div id="timer" hidden>0,0 s</div>
+      <button id="allGames">
+        <svg viewBox="0 0 20 20" fill="currentColor">
+          <path d="M1 1h8v8H1zm10 0h8v8h-8zM1 11h8v8H1zm10 0h8v8h-8z" /></svg
+        >Jeux
+      </button>
+      <button id="pause" aria-label="Pause" hidden>
+        <svg viewBox="0 0 24 24" fill="currentColor">
+          <path d="M5 4h5v16H5zm9 0h5v16h-5z" />
+        </svg>
+      </button>
+      <button id="audio" aria-label="Son">
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.3"
+          stroke-linecap="round"
+        >
+          <path
+            fill="currentColor"
+            stroke-linejoin="round"
+            d="M3 9h4l5-5v16l-5-5H3z"
+          />
+          <path id="waves" d="M16 9q3 3 0 6M19 5q6 7 0 14" />
+        </svg>
+      </button>
+    </header>
+    <div id="power" role="status" hidden></div>
+    <main>
+      <h1><span>TOUT</span>SCHUSS<span class="bang">!</span></h1>
+      <section hidden>
+        <h2></h2>
+        <strong id="score"></strong>
+        <p></p>
+      </section>
+      <div id="wardrobe" hidden>
+        <button id="prev" aria-label="Skin précédent">‹</button>
+        <strong id="skinName" aria-live="polite"></strong>
+        <button id="next" aria-label="Skin suivant">›</button>
+      </div>
+      <footer>
+        <div id="actions">
+          <button id="play">
+            <svg viewBox="0 0 24 24">
+              <path
+                fill="currentColor"
+                d="M5 4q0-3 3-1l13 8q2 1 0 3L8 22q-3 1-3-2z"
+              /></svg
+            ><span>Jouer</span>
+          </button>
+          <button id="skins">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linejoin="round"
+            >
+              <path d="M8 3a4 4 0 0 0 8 0l6 3-2 6-3-1v10H7V11l-3 1-2-6z" /></svg
+            >Changer de skin
+          </button>
+          <button id="home">Menu</button>
+          <button id="choose">Choisir</button>
+        </div>
+        <div id="help"><kbd>←</kbd><kbd>→</kbd> pour skier</div>
+      </footer>
+    </main>
+    <div id="manor" hidden>
+      <div id="shade"></div>
+      <div id="explore" hidden>
+        <div id="mission">
+          <span id="direction">↑</span>
+          <div><small id="room"></small><b id="task"></b></div>
+        </div>
+        <button id="stop" aria-label="Pause">Ⅱ</button>
+        <div id="danger" role="status"></div>
+        <div id="aim"></div>
+        <button id="use"></button>
+        <div id="stick"><div></div></div>
+        <div id="lookTip">Glisse pour regarder</div>
+      </div>
+      <div id="manorMenu">
+        <small id="chapter">JEU 02 · ÉVASION</small>
+        <div id="manorTitle"></div>
+        <div id="story"></div>
+        <div id="bindings"></div>
+        <div class="choices">
+          <button id="begin"></button><button id="leave">Menu des jeux</button>
+        </div>
+      </div>
+    </div>
+    <div id="safari" hidden>
+      <div id="expedition">
+        <small>03　/　SAFARI PHOTO</small>
+        <h2></h2>
+        <p></p>
+        <div id="controls">
+          <span
+            >ZQSD ou WASD · Maj pour courir<br />Souris ou flèches pour viser ·
+            Espace pour la photo</span
+          ><i>Joystick pour courir · Glisse pour viser</i>
+        </div>
+        <div>
+          <button id="goWild"></button
+          ><button id="backWild">Menu des jeux</button>
+        </div>
+      </div>
+      <div id="gut" hidden>
+        <div>
+          <small>DANS LE T. REX</small><br /><span id="gutMeter"></span> ·
+          <span id="gutLife"></span>
+        </div>
+        <button id="gutPause" aria-label="Pause">Ⅱ</button>
+        <div id="gutTip"></div>
+        <button id="gutLeft" aria-label="Gauche">‹</button>
+        <button id="gutRight" aria-label="Droite">›</button>
+      </div>
+      <div id="finder" hidden>
+        <div id="radar">
+          <b id="bearing">↑</b>
+          <div>
+            <small>À PHOTOGRAPHIER</small><br /><span id="track"></span>
+          </div>
+        </div>
+        <button id="wildPause" aria-label="Pause">Ⅱ</button>
+        <div id="reticle"></div>
+        <div id="hint" role="status"></div>
+        <div id="pad"><div></div></div>
+        <button id="snap" aria-label="Photographier">
+          <svg
+            width="26"
+            height="26"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path d="M3 6h4l2-3h6l2 3h4v14H3Z" />
+            <circle cx="12" cy="13" r="4" />
+          </svg>
+        </button>
+      </div>
+      <div id="film">
+        <canvas title="Diplodocus"></canvas><canvas title="Stégosaure"></canvas
+        ><canvas title="Tyrannosaure"></canvas><b id="count"></b>
+      </div>
+    </div>
+    <div id="hub">
+      <div id="hubTitle" role="heading" aria-level="1">Choisis ton jeu</div>
+      <div id="games">
+        <button id="skiLink" aria-label="Tout Schuss !">
+          <canvas aria-hidden="true"></canvas><small>Ski · Survie</small>
+          <strong>Tout<br /><em>Schuss !</em></strong
+          ><b></b>
+        </button>
+        <button id="manorLink" aria-label="Le Manoir des Brumes">
+          <canvas aria-hidden="true"></canvas><small>Horreur · Évasion</small>
+          <strong>Le Manoir<br /><em>des Brumes</em></strong
+          ><b></b>
+        </button>
+        <button id="wildLink" aria-label="Terre sauvage">
+          <canvas aria-hidden="true"></canvas><small>Safari · Photo</small>
+          <strong>Terre<br /><em>sauvage</em></strong
+          ><b></b>
+        </button>
+      </div>
+    </div>
+    <script type="module" src="/main.js"></script>
+  </body>
+</html>
